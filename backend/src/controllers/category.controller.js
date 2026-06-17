@@ -1,7 +1,5 @@
-// ═══════════════════════════════════════════════════════════════════════════════
-// category.controller.js
-// ═══════════════════════════════════════════════════════════════════════════════
 const pool = require('../config/db');
+
 const slugify = (str) =>
   str.toLowerCase().trim().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
@@ -50,11 +48,11 @@ exports.remove = async (req, res, next) => {
       [req.params.id]
     );
     if (cnt > 0) {
-      return res.status(409).json({ message: `Cannot delete: ${cnt} active products use this category.` });
+      return res.status(409).json({
+        message: `Cannot delete: ${cnt} active product(s) use this category.`
+      });
     }
     await pool.query('DELETE FROM categories WHERE id=?', [req.params.id]);
     res.json({ message: 'Category deleted.' });
   } catch (err) { next(err); }
 };
-
-module.exports.category = module.exports;
